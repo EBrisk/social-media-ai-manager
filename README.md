@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 AI Social Media Management SaaS
 
-## Getting Started
+A professional, local-first Social Media Management application featuring a multi-variant post composer, an interactive AI drafting flow, and comprehensive workspace management. Built with Next.js App Router, Prisma, and customized for RTL (Hebrew).
 
-First, run the development server:
+## ✨ Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Multi-Brand Workspace Management:** Easily toggle between different businesses, assign unique colors, and manage active workspaces.
+- **AI Iteration Flow:** Type a concept and let the AI simulate 3 text and 3 targeted image variations. Pick the best combo with a click.
+- **Smart Composer UI:** Draft the base content and automatically preview modifications targeted specifically at Facebook, LinkedIn, and Instagram.
+- **Local SQLite Integration:** Zero-setup required database using Prisma 6. All drafts and statuses securely saved to your local `dev.db`.
+- **RTL & Dark Mode:** Native Right-to-Left alignment for Hebrew logic overlaid with a premium glassmorphic dark-mode UI.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠 Tech Stack
+- **Framework:** Next.js 16 (App Router)
+- **Database:** Prisma ORM 6 + SQLite
+- **Styling:** CSS Modules + Vanilla CSS Variables (Glassmorphism)
+- **Language:** TypeScript
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📦 Getting Started
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Install Dependencies:**
+   ```bash
+   npm install
+   ```
 
-## Learn More
+2. **Generate Prisma Client:**
+   ```bash
+   npx prisma generate
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+3. **Run the Development Server:**
+   ```bash
+   npm run dev
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+4. **Open Application:**
+   Navigate to [http://localhost:3000](http://localhost:3000)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📌 Architecture Highlights
+- API routes located in `src/app/api/` manage Database connections cleanly.
+- Background sync saves drafted variations per active Workspace.
+- Next.js dynamic Route Handlers are used for all REST requests (e.g. `DELETE /api/workspaces/[id]`).
 
-## Deploy on Vercel
+## 🔮 Future Roadmap (Phase 4 & 5)
+- Interactive Drag & Drop Unified Calendar based on workspace color tags.
+- Direct OAuth integrations with Facebook, LinkedIn, and Instagram APIs for automated publishing.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+*Created as part of an Advanced Agentic Coding capability showcase.*
