@@ -42,6 +42,7 @@ export async function POST(request: Request) {
           create: variants?.map((v: any) => ({
             platform: v.platform,
             modifiedContent: v.modifiedContent,
+            targetGroupId: v.targetGroupId || null
           })) || []
         },
         ...(mediaUrl && {
@@ -59,6 +60,25 @@ export async function POST(request: Request) {
     return NextResponse.json({ success: true, post });
   } catch (error) {
     console.error('Error creating post:', error);
+    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+  }
+}
+
+export async function GET(request: Request) {
+  try {
+    const posts = await prisma.post.findMany({
+      include: {
+        workspace: true,
+        variants: {
+          include: { targetGroup: true }
+        },
+        mediaAssets: true
+      },
+      orderBy: { scheduledFor: 'asc' }
+    });
+    return NextResponse.json(posts);
+  } catch (error) {
+    console.error('Error fetching posts:', error);
     return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
   }
 }

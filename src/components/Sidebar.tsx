@@ -14,6 +14,7 @@ export default function Sidebar() {
           <li><Link href="/posts" className={styles.navLink}>פוסטים וטיוטות</Link></li>
           <li><Link href="/assets" className={styles.navLink}>מאגר מדיה</Link></li>
           <li><Link href="/workspaces" className={styles.navLink}>חברות (Workspaces)</Link></li>
+          <li><Link href="/groups" className={styles.navLink}>מאגר קבוצות ודפים</Link></li>
           <li><Link href="/analytics" className={styles.navLink}>סטטיסטיקות</Link></li>
         </ul>
       </nav>

@@ -16,11 +16,14 @@ export async function POST(request: Request) {
 
     // Generate 3 contextual image URLs using a free text-to-image API
     // We encode the prompt and add stylistic keywords so the image fits the post idea!
-    const baseImageUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt || 'business marketing professional')}`;
+    const promptText1 = `${prompt || 'business marketing professional'} cinematic lighting high quality`;
+    const promptText2 = `${prompt || 'business marketing professional'} modern clean vector art style`;
+    const promptText3 = `${prompt || 'business marketing professional'} abstract corporate background`;
+
     const images = [
-      `${baseImageUrl} cinematic lighting high quality?width=600&height=400&nologo=true&seed=${Math.random()}`,
-      `${baseImageUrl} modern clean vector art style?width=600&height=400&nologo=true&seed=${Math.random()}`,
-      `${baseImageUrl} abstract corporate background?width=600&height=400&nologo=true&seed=${Math.random()}`
+      `https://image.pollinations.ai/prompt/${encodeURIComponent(promptText1)}?width=600&height=400&nologo=true&seed=${Math.floor(Math.random() * 1000)}`,
+      `https://image.pollinations.ai/prompt/${encodeURIComponent(promptText2)}?width=600&height=400&nologo=true&seed=${Math.floor(Math.random() * 1000)}`,
+      `https://image.pollinations.ai/prompt/${encodeURIComponent(promptText3)}?width=600&height=400&nologo=true&seed=${Math.floor(Math.random() * 1000)}`
     ];
     
     return NextResponse.json({ texts, images });

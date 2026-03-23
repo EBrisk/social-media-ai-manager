@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import styles from './page.module.css';
 
 export default function PostsPage() {
@@ -11,8 +11,18 @@ export default function PostsPage() {
   const [selectedTextIndex, setSelectedTextIndex] = useState<number | null>(null);
   const [selectedImageIndex, setSelectedImageIndex] = useState<number | null>(null);
   
-  const [platforms, setPlatforms] = useState({ facebook: true, linkedin: false, instagram: false });
+  const [groups, setGroups] = useState<any[]>([]);
+  const [selectedGroups, setSelectedGroups] = useState<Record<string, boolean>>({});
   const [isSaving, setIsSaving] = useState(false);
+
+  useEffect(() => {
+    fetch('/api/groups').then(r => r.json()).then(data => {
+      setGroups(data);
+      const initial: Record<string, boolean> = {};
+      data.forEach((g: any) => initial[g.id] = false);
+      setSelectedGroups(initial);
+    }).catch(e => console.error(e));
+  }, []);
 
   const handleGenerateAI = async () => {
     if (!idea) {
@@ -52,10 +62,18 @@ export default function PostsPage() {
     
     setIsSaving(true);
     try {
-      const variants = [];
-      if (platforms.facebook) variants.push({ platform: 'Facebook', modifiedContent: baseContent });
-      if (platforms.linkedin) variants.push({ platform: 'LinkedIn', modifiedContent: baseContent });
-      if (platforms.instagram) variants.push({ platform: 'Instagram', modifiedContent: baseContent });
+      const variants = Object.entries(selectedGroups)
+        .filter(([id, isSelected]) => isSelected)
+        .map(([id]) => {
+          const grp = groups.find(g => g.id === id);
+          return { platform: grp.platform, modifiedContent: baseContent, targetGroupId: id };
+        });
+
+      if (variants.length === 0) {
+        alert('יש לבחור לפחות קבוצה/יעד אחד לפרסום!');
+        setIsSaving(false);
+        return;
+      }
 
       // Simulate scheduling 24 hours into the future for this demo
       const scheduledFor = new Date(Date.now() + 86400000).toISOString();
@@ -143,21 +161,23 @@ export default function PostsPage() {
           </div>
 
           <div className={styles.publishSection + " glass"}>
-             <h3>3. התאם לרשתות ותזמן</h3>
-             <div className={styles.platforms}>
-                <label className={styles.checkboxLabel}>
-                  <input type="checkbox" checked={platforms.facebook} onChange={e => setPlatforms({...platforms, facebook: e.target.checked})} />
-                  Facebook
-                </label>
-                <label className={styles.checkboxLabel}>
-                  <input type="checkbox" checked={platforms.linkedin} onChange={e => setPlatforms({...platforms, linkedin: e.target.checked})} />
-                  LinkedIn
-                </label>
-                <label className={styles.checkboxLabel}>
-                  <input type="checkbox" checked={platforms.instagram} onChange={e => setPlatforms({...platforms, instagram: e.target.checked})} />
-                  Instagram
-                </label>
-             </div>
+             <h3>3. בחר קבוצות ייעודיות לפרסום</h3>
+             {groups.length === 0 ? (
+               <p style={{color: 'var(--text-secondary)'}}>לא נמצאו קבוצות/דפים תחת החברה הפעילה. אנא הוסף דרך "מאגר קבוצות ודפים" כדי שיהיה ניתן לתזמן.</p>
+             ) : (
+               <div className={styles.platforms} style={{flexDirection: 'column', gap: '0.8rem'}}>
+                  {groups.map(g => (
+                    <label key={g.id} className={styles.checkboxLabel}>
+                      <input 
+                        type="checkbox" 
+                        checked={selectedGroups[g.id] || false} 
+                        onChange={e => setSelectedGroups({...selectedGroups, [g.id]: e.target.checked})} 
+                      />
+                      {g.platform === 'Facebook' ? '📘' : '💼'} {g.name}
+                    </label>
+                  ))}
+               </div>
+             )}
              <button 
                 className="btn" 
                 style={{backgroundColor: '#22c55e', width: '100%', marginTop: '1rem'}}
